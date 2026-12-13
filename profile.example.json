@@ -1,0 +1,10 @@
+{
+  "left_x": "ABS_RX",
+  "left_y": "ABS_Z",
+  "right_x": "ABS_X",
+  "right_y": "ABS_Y:invert",
+  "vrc": "ABS_RY:split",
+  "vrd": "ABS_RZ:split",
+  "lt_press": "ABS_RUDDER",
+  "rt_press": "ABS_THROTTLE"
+}
