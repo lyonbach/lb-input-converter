@@ -55,7 +55,10 @@ def main():
     source.add_argument("--device", type=Path, help="Override the TD12 event device path.")
     source.add_argument("--mapped", action="store_true", help="Watch the running bridge's virtual gamepad.")
     args = parser.parse_args()
-    path = "the virtual gamepad" if args.mapped else get_device_path()
+    try:
+        path = "the virtual gamepad" if args.mapped else get_device_path(args.device)
+    except ValueError as error:
+        parser.error(str(error))
     try:
         if args.mapped:
             path = mapped_device_path(parser)

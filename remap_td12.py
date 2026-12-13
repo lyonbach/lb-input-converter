@@ -189,7 +189,10 @@ def main():
         if len(args.axes) != len(OUTPUT_AXES):
             parser.error("Provide four source axes or use --profile.")
         bindings = dict(zip(OUTPUT_AXES, ((*axis, None) for axis in args.axes)))
-    path = get_device_path()
+    try:
+        path = get_device_path(args.device)
+    except ValueError as error:
+        parser.error(str(error))
 
     try:
         with closing(InputDevice(str(path))) as device:

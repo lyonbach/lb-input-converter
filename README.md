@@ -22,19 +22,19 @@ Copy `profile.example.json` to `profile.json` and edit the four source axes. The
 python3 remap_td12.py --profile profile.json
 ```
 
-For a one-off mapping, you can instead pass the four source codes in this order: **left horizontal, left vertical, right horizontal, right vertical**. The following is equivalent to the example profile:
+For a one-off mapping, you can instead pass the four source codes in this order: **left horizontal, left vertical, right horizontal, right vertical**. This matches the example profile's sticks only:
 
 ```sh
-python3 remap_td12.py ABS_X ABS_Y:invert ABS_Z ABS_RX
+python3 remap_td12.py ABS_RX ABS_Z ABS_X ABS_Y:invert
 ```
 
 Use the codes measured on your radio, not the example blindly. In particular, if `ABS_RY` moves when you flip switch A, don't choose it as a stick source. The bridge uses the device's reported axis ranges.
 
-To map knobs to **LT** and **RT**, turn each knob with the raw inspector running and use the codes it sends as the optional `left_trigger` and `right_trigger` values. The example uses `ABS_RY` for VRC and `ABS_RZ` for VRD. Use `:invert` if a trigger is pressed at the wrong end of the knob's travel. The mapped inspector shows LT as `ABS_Z` and RT as `ABS_RZ`, each with a range of `0..32767`. If Steam does not label them automatically, assign them in Steam's controller setup.
+To map knobs to **LT** and **RT**, turn each knob with the raw inspector running and use the codes it sends as the optional `vrc` and `vrd` values, respectively. The example uses `ABS_RY` for VRC and `ABS_RZ` for VRD. Use `:invert` if a trigger is pressed at the wrong end of the knob's travel. The mapped inspector shows LT as `ABS_Z` and RT as `ABS_RZ`, each with a range of `0..32767` in the example profile. If Steam does not label them automatically, assign them in Steam's controller setup.
 
-To turn AUX switches into **L3** and **R3**, add optional keys such as `"left_click": "ABS_RUDDER"` and `"right_click": "ABS_THROTTLE"` to the profile. Swap those codes if you want the opposite assignment. The button is held at the high end of the source range and released when the switch moves away. Add `:invert` to use the low end instead. The mapped inspector shows `BTN_THUMBL` or `BTN_THUMBR`, with `1` for pressed and `0` for released.
+To turn AUX switches into **L3** and **R3**, use optional keys such as `"lt_press": "ABS_RUDDER"` and `"rt_press": "ABS_THROTTLE"`. Despite their names, these keys control stick clicks, not trigger presses. Swap those codes if you want the opposite assignment. The button is held at the high end of the source range and released when the switch moves away. Add `:invert` to use the low end instead. The mapped inspector shows `BTN_THUMBL` or `BTN_THUMBR`, with `1` for pressed and `0` for released.
 
-For centered track controls, add `:split` to a trigger binding, as in `"left_trigger": "ABS_RY:split"`. Around center both outputs are off. Above center the analog trigger rises to full press; below center the matching bumper (`BTN_TL`/LB or `BTN_TR`/RB) is held. Use `:split:invert` to swap directions. Adding or removing split mode requires a restart because it adds or removes a bumper.
+For centered track controls, add `:split` to a trigger binding, as in `"vrc": "ABS_RY:split"`. Around center both outputs are off. Above center the analog trigger rises to full press; below center the matching bumper (`BTN_TL`/LB or `BTN_TR`/RB) is held. Use `:split:invert` to swap directions. Adding or removing split mode requires a restart because it adds or removes a bumper.
 
 The experimental `:signed` mode sends a centered `-32767..32767` axis instead, with no bumper output. Steam or an XInput game may ignore negative values or rescale the axis as a one-way trigger. Switching to or from signed mode requires a full restart because the advertised axis range changes.
 
